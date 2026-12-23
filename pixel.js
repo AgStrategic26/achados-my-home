@@ -1,0 +1,6 @@
+// Pixel do TikTok: coloque o ID entre as aspas quando ele for criado.
+const PIXEL_ID='';
+if(PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];q.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat([].slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.load=function(e){var u="https://analytics.tiktok.com/i18n/pixel/events.js";q._i=q._i||{};q._i[e]=[];q._i[e]._u=u;q._t=q._t||{};q._t[e]=+new Date;q._o=q._o||{};q._o[e]={};var s=d.createElement("script");s.async=!0;s.src=u+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(s,a)};q.load(PIXEL_ID);q.page()}(window,document,'ttq');
+const m=document.querySelector('main[data-id]');const dados=m?{contents:[{content_id:m.dataset.id,content_type:'product',content_name:m.dataset.nome}],value:+m.dataset.preco,currency:'BRL'}:null;
+if(dados)ttq.track('ViewContent',dados);
+document.addEventListener('click',e=>{const a=e.target.closest('a[rel~=sponsored]');if(a)ttq.track('ClickButton',dados||{contents:[{content_id:a.href.split('/').pop(),content_type:'product'}]})})}
